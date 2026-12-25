@@ -51,7 +51,6 @@ export function getReadouts(
   const thermal = faults.overtemp ? 92 : 38 + throttle * 32;
   const baseEfficiency =
     mode === "FOC-feel" ? 94 : mode === "Sine" ? 91 : 87;
-  // Simplified prop-load model: output vs. fixed, iron and copper losses
   const speed = electricalRpm / 7200;
   const output = speed ** 3;
   const losses = 0.005 + 0.03 * speed ** 2 + 0.08 * speed ** 4;
@@ -65,5 +64,6 @@ export function getReadouts(
     duty,
     thermal: Math.round(thermal),
     efficiency: Math.max(0, efficiencyAdjusted),
+    efficiencyAdjusted,
   };
 }
