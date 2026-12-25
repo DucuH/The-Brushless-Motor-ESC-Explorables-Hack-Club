@@ -51,8 +51,14 @@ export function getReadouts(
   const thermal = faults.overtemp ? 92 : 38 + throttle * 32;
   const baseEfficiency =
     mode === "FOC-feel" ? 94 : mode === "Sine" ? 91 : 87;
-  const efficiencyAdjusted =
-    Math.round(baseEfficiency - (faults.openA ? 11 : 0) - (faults.desync ? 14 : 0));
+  // Simplified prop-load model: output vs. fixed, iron and copper losses
+  const speed = electricalRpm / 7200;
+  const output = speed ** 3;
+  const losses = 0.005 + 0.03 * speed ** 2 + 0.08 * speed ** 4;
+  const loadFactor = output / (output + losses) / 0.9;
+  const efficiencyAdjusted = Math.round(
+    baseEfficiency * loadFactor - (faults.openA ? 11 : 0) - (faults.desync ? 14 : 0),
+  );
   return {
     electricalRpm,
     mechanicalRpm,
