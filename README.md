@@ -56,6 +56,22 @@ npm run preview
 
 The production files are generated in `dist/`.
 
+## GitHub Pages
+
+The repository includes a GitHub Actions workflow that builds and deploys the app after every push to `main`.
+
+After pushing the workflow, enable GitHub Pages in the repository:
+
+1. Open **Settings -> Pages**
+2. Under **Build and deployment**, select **GitHub Actions**
+3. Open the **Actions** tab and run the deployment workflow if it did not start automatically
+
+The live site will be available at:
+
+```text
+https://ducuh.github.io/The-Brushless-Motor-ESC-Explorables-Hack-Club/
+```
+
 ## Technology
 
 - React 18
