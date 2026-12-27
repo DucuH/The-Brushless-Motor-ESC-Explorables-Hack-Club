@@ -18,7 +18,7 @@ export default function App() {
   const [timeScale, setTimeScale] = useState<TimeScale>("Live");
   const [paused, setPaused] = useState(false);
   const [selectedFault, setSelectedFault] = useState<FaultKey | "none">("none");
-  const [simTime, setSimTime] = useState(0);
+  const [simTime, setSimTime] = useState(0); 
   const lastFrame = useRef(performance.now());
 
   useEffect(() => {
